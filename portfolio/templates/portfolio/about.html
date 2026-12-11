@@ -1,0 +1,15 @@
+{% extends "portfolio/base.html" %}
+{% block title %}About · Ryan Theleman{% endblock %}
+{% block content %}
+<section class="wrap page profile-page">
+  <p class="eyebrow">About</p><h1>Ryan Theleman</h1>
+  <p class="intro">I study Finance and Management Information Systems at Baylor University.</p>
+  <div class="prose profile-content">
+    <h2>Where finance meets systems</h2>
+    <p>My coursework and financial planning experience have made me interested in how people make decisions with data. This portfolio shows how I’ve used software to help people find information, automate parts of a process, and understand results.</p>
+    <h2>Outside the classroom</h2>
+    <p>At Baylor, I helped lead Alpha Tau Omega’s Sing production. I’ve also studied international business abroad and completed Waco’s Ironman 70.3.</p>
+  </div>
+  <div class="actions"><a class="button primary" href="{% url 'resume' %}">View résumé <span aria-hidden="true">↗</span></a></div>
+</section>
+{% endblock %}

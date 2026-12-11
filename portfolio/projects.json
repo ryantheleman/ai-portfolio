@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Baylor Campus Chatbot", "slug": "baylor-chatbot", "order": 1,
+    "category": "Conversational AI", "summary": "A Chatbase assistant that helps Baylor students find campus events and resources.",
+    "problem": "Campus information is spread across many pages. A grounded assistant gives students one place to start and can point them to the right resource.",
+    "tools": ["Chatbase", "Prompt design", "Knowledge grounding"],
+    "features": ["Campus events and resource questions", "Custom instructions for a campus audience", "Responses grounded in supplied sources"],
+    "contribution": "Designed the campus-information use case, configured the Chatbase bot, and documented how students would use it.",
+    "challenge": "Keeping answers useful when a student's question is broader than the knowledge base.",
+    "lesson": "A clear scope and guidance for unknown answers are as important as the initial knowledge sources.",
+    "image": "chatbot.webp", "visual_caption": "Chatbase instructions from the original project submission.",
+    "demo_url": "https://www.chatbase.co/xVcJKudbIGBU-VtmbiGFI/help"
+  },
+  {
+    "title": "Ace HandyMan", "slug": "ace-handyman", "order": 2,
+    "category": "Workflow automation", "summary": "A multi-agent n8n workflow that turns service requests into quotes and appointment options.",
+    "problem": "A small service business has to review intake, look up prices, and coordinate appointments before it can send a useful response.",
+    "tools": ["n8n", "OpenAI", "Google Forms", "Google Sheets", "Gmail", "Docker"],
+    "features": ["Form-to-Sheets intake trigger", "Separate intake, pricing, scheduling and communications agents", "Rules-based quote totals and appointment validation", "Review branches for requests that need a person"],
+    "contribution": "Built and demonstrated the 28-node workflow, including pricing-table lookups and the branches that send exceptions for review.",
+    "challenge": "Getting separate agents to pass structured inputs reliably while keeping arithmetic and scheduling checks predictable.",
+    "lesson": "Use agents to interpret requests and explicit rules to validate prices and times before customer communication.",
+    "image": "handyman.webp", "visual_caption": "The intake agent configuration shown in the recorded workflow demo."
+  },
+  {
+    "title": "Baylor Job Search Agent", "slug": "job-search-agent", "order": 3,
+    "category": "AI agents", "summary": "A LangChain and LangGraph agent that finds job listings and explains why they fit a student's goals.",
+    "problem": "Students often repeat the same search across many job boards and manually track the results. A structured workflow combines search, matching and tracking.",
+    "tools": ["Python", "LangChain", "LangGraph", "Adzuna", "OpenAI", "Excel"],
+    "features": ["Natural-language profile and search preferences", "Job retrieval and structured match explanations", "Session memory and Excel tracking", "Offline demo for repeatable checks"],
+    "contribution": "Developed the agent workflow and application around profile intake, retrieval, match explanations, and workbook updates.",
+    "challenge": "Preserving search preferences across follow-ups while allowing a student to change one detail without restarting.",
+    "lesson": "Separating workflow state, external retrieval, and storage makes an agent easier to test and explain.",
+    "visual_caption": "Diagram of the job search workflow based on the project source."
+  },
+  {
+    "title": "Homecoming", "slug": "homecoming", "order": 4,
+    "category": "Generative media", "summary": "A team-produced Baylor mystery-thriller pitch with AI-generated posters and a short trailer.",
+    "problem": "A film pitch needs to communicate a recognizable setting, a consistent visual identity, and a story hook in a small amount of screen time.",
+    "tools": ["Google AI Studio", "Image generation", "Video generation", "PowerPoint"],
+    "features": ["Baylor-set mystery concept and character identities", "Movie posters and a trailer", "Original and revised prompts with documented outcomes"],
+    "contribution": "Contributed to the team film pitch and appeared as Ryan in its cast and character materials.",
+    "challenge": "Making a generated campus scene immediately recognizable as Baylor Homecoming and keeping visual details consistent across outputs.",
+    "lesson": "Specific landmarks, colors, camera direction, and constraints made revisions more effective than adding general detail.",
+    "image": "homecoming.webp", "visual_caption": "The Homecoming hero poster from the team pitch deck.",
+    "video": "homecoming.mp4"
+  },
+  {
+    "title": "Machine Learning with scikit-learn", "slug": "scikit-learn", "order": 5,
+    "category": "Machine learning", "summary": "Python exercises that use visual diagnostics to explain classification and regression.",
+    "problem": "A model's predictions are hard to evaluate without a clear view of errors. Different types of problems need different diagnostics.",
+    "tools": ["Python", "scikit-learn", "NumPy", "pandas", "Matplotlib", "seaborn"],
+    "features": ["Iris confusion-matrix visualization using supplied counts", "Linear regression on California housing data", "Train/test split and expected-versus-predicted chart"],
+    "contribution": "Worked through both Python exercises and prepared visuals to interpret the outputs.",
+    "challenge": "Choosing an evaluation visual that makes the errors visible for each type of task.",
+    "lesson": "A confusion matrix shows where classes are mixed up, while an expected-versus-predicted plot shows deviations for a continuous target.",
+    "image": "machine-learning.webp", "visual_caption": "Expected versus predicted California housing values from the regression exercise."
+  },
+  {
+    "title": "CourtClub", "slug": "courtclub", "order": 6,
+    "category": "Web application", "summary": "A Django app for managing pickleball competitions, registration, schedules, scores, and standings.",
+    "problem": "Organizers often coordinate registration, court assignments, and results across spreadsheets and group messages. Players need one place to find their next match.",
+    "tools": ["Django", "Python", "SQLite", "PostgreSQL", "Render"],
+    "features": ["Public discovery and private leagues with join codes", "Division and team registration", "Round-robin scheduling and conflict checks", "Score reporting and live standings"],
+    "contribution": "Built the Django application and submitted the deployed CourtClub site as Django Project II.",
+    "challenge": "Letting organizers revise schedules and add players without overwriting completed matches or assigning conflicting matches.",
+    "lesson": "Modeling registration, permissions, and match state explicitly makes scheduling changes safer.",
+    "visual_caption": "Diagram of the organizer and player workflow based on the CourtClub application.",
+    "demo_url": "https://courtclub-42pw.onrender.com/",
+    "repository_url": "https://github.com/ryantheleman/courtclub"
+  }
+]

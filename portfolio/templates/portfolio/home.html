@@ -1,0 +1,16 @@
+{% extends "portfolio/base.html" %}
+{% block content %}
+<section class="hero wrap">
+  <p class="eyebrow">Baylor University · Finance and Management Information Systems</p>
+  <h1>Ryan Theleman</h1>
+  <p class="intro">A portfolio of six course projects in AI, automation, machine learning, and Django.</p>
+  <div class="actions">
+    <a class="button primary" href="#work">View projects</a>
+    <a class="quiet-link" href="{% url 'resume' %}">View résumé</a>
+  </div>
+</section>
+<section class="wrap work" id="work" aria-labelledby="work-heading">
+  <div class="section-head"><h2 id="work-heading">Projects</h2></div>
+  {% include "portfolio/project_grid.html" %}
+</section>
+{% endblock %}

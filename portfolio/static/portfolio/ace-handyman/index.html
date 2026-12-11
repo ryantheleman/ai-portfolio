@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ace HandyMan Workflow · Ryan Theleman</title>
+<link rel="stylesheet" href="../site.css">
+<style>
+  .workflow .intro { max-width: 48rem; }
+  .workflow .flow { display: grid; gap: 12px; margin: 30px 0; padding: 0; list-style: none; counter-reset: stage; }
+  .workflow .flow li { counter-increment: stage; position: relative; padding: 16px 18px 16px 55px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .workflow .flow li::before { content: counter(stage); position: absolute; left: 17px; top: 16px; width: 26px; border-radius: 6px; text-align: center; color: white; background: var(--accent); font-weight: 700; }
+  .workflow .flow h2 { font-size: 1.2rem; margin-bottom: 3px; }
+  .workflow .flow p, .workflow .import-note { color: var(--muted); }
+  .workflow details { margin-top: 30px; }
+  .workflow summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+  .workflow table { width: 100%; border-collapse: collapse; margin-top: 12px; table-layout: fixed; text-align: left; overflow-wrap: anywhere; }
+  .workflow th, .workflow td { padding: 9px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .workflow td, .workflow small { color: var(--muted); }
+  .workflow .import-note { margin-top: 12px; max-width: 48rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="wrap page workflow" id="main">
+  <a class="back" href="/projects/ace-handyman/">← Ace HandyMan project</a>
+  <header class="detail-head"><p class="eyebrow">n8n workflow</p><h1>Ace HandyMan</h1>
+    <p class="intro">Explore how a service request becomes a validated quote and appointment options. The five stages below summarize the full 28-node workflow.</p>
+    <div class="actions"><a class="button primary" href="ace-handyman.workflow.json" download>Download n8n workflow <span aria-hidden="true">↓</span></a></div>
+    <p class="import-note">To run a copy, import the JSON into n8n and connect your own Google Sheets, Gmail, and OpenAI accounts. The copy starts inactive and excludes private worksheet and inbox references.</p>
+  </header>
+  <ol class="flow"><li><h2>Google Sheets trigger</h2><p>Receives each new service request.</p></li><li><h2>Intake agent</h2><p>Identifies the service and flags unclear requests.</p></li><li><h2>Pricing agent</h2><p>Looks up service, travel, and urgency fees. A code node validates the total.</p></li><li><h2>Scheduling agent</h2><p>Proposes appointment options and validates them before sending.</p></li><li><h2>Communications agent</h2><p>Drafts the response. Gmail sends quotes or routes exceptions for review.</p></li></ol>
+  <details><summary>View all 28 nodes and connections</summary>
+    <table><thead><tr><th scope="col">Node</th><th scope="col">Connects to</th></tr></thead><tbody><tr><th scope="row">Google Sheets Trigger</th><td>Intake Agent <small>(main)</small></td></tr><tr><th scope="row">Intake Agent</th><td>Needs Intake Clarification <small>(main)</small></td></tr><tr><th scope="row">OpenAI Chat Model</th><td>Intake Agent <small>(languageModel)</small></td></tr><tr><th scope="row">Get Service Catalog</th><td>Intake Agent <small>(tool)</small></td></tr><tr><th scope="row">Structured Output Parser</th><td>Intake Agent <small>(outputParser)</small></td></tr><tr><th scope="row">Needs Intake Clarification</th><td>Email Owner for Intake Review <small>(output 1)</small><br>Pricing Agent <small>(output 2)</small></td></tr><tr><th scope="row">Email Owner for Intake Review</th><td>—</td></tr><tr><th scope="row">Pricing Agent</th><td>Needs Pricing Review <small>(main)</small></td></tr><tr><th scope="row">OpenAI Chat Model1</th><td>Pricing Agent <small>(languageModel)</small></td></tr><tr><th scope="row">Lookup Service Prices</th><td>Pricing Agent <small>(tool)</small></td></tr><tr><th scope="row">Lookup Travel Fees</th><td>Pricing Agent <small>(tool)</small></td></tr><tr><th scope="row">Lookup Urgency Fees</th><td>Pricing Agent <small>(tool)</small></td></tr><tr><th scope="row">Pricing Output Parser</th><td>Pricing Agent <small>(outputParser)</small></td></tr><tr><th scope="row">Needs Pricing Review</th><td>Needs Pricing Review1 <small>(output 1)</small><br>Calculate Quote Total <small>(output 2)</small></td></tr><tr><th scope="row">Calculate Quote Total</th><td>Scheduling Agent <small>(main)</small></td></tr><tr><th scope="row">Scheduling Agent</th><td>Needs Rescheduling Review <small>(main)</small></td></tr><tr><th scope="row">OpenAI Chat Model2</th><td>Scheduling Agent <small>(languageModel)</small></td></tr><tr><th scope="row">Scheduling Output Parser</th><td>Scheduling Agent <small>(outputParser)</small></td></tr><tr><th scope="row">Needs Rescheduling Review</th><td>Email Owner for Rescheduling Review <small>(output 1)</small><br>Validate Appointment Options <small>(output 2)</small></td></tr><tr><th scope="row">Email Owner for Rescheduling Review</th><td>—</td></tr><tr><th scope="row">Validate Appointment Options</th><td>Appointment Validation Fails <small>(main)</small></td></tr><tr><th scope="row">Appointment Validation Fails</th><td>Email Owner for Appointment Validation <small>(output 1)</small><br>Communications Agent <small>(output 2)</small></td></tr><tr><th scope="row">Email Owner for Appointment Validation</th><td>—</td></tr><tr><th scope="row">OpenAI Chat Model3</th><td>Communications Agent <small>(languageModel)</small></td></tr><tr><th scope="row">Communications Output Parser</th><td>Communications Agent <small>(outputParser)</small></td></tr><tr><th scope="row">Communications Agent</th><td>Send Customer Quote <small>(main)</small></td></tr><tr><th scope="row">Send Customer Quote</th><td>—</td></tr><tr><th scope="row">Needs Pricing Review1</th><td>—</td></tr></tbody></table>
+  </details>
+</main>
+</body>
+</html>

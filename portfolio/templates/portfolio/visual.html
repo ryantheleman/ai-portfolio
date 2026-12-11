@@ -1,0 +1,15 @@
+{% load static %}
+<div class="visual visual-{{ project.slug }}">
+  {% if project.image %}
+    <img src="{% static 'portfolio/media/'|add:project.image %}" alt="{% if not preview %}{{ project.visual_caption }}{% endif %}" {% if preview %}loading="lazy"{% endif %}>
+  {% elif project.slug == 'job-search-agent' %}
+    <ol class="diagram" aria-label="Job search workflow">
+      <li>Student profile</li><li>Job retrieval</li><li>Match review</li><li>Excel tracker</li>
+    </ol>
+  {% elif project.slug == 'courtclub' %}
+    <div class="court-visual">
+      <div class="court" aria-hidden="true"><span></span></div>
+      <ol class="diagram" aria-label="CourtClub workflow"><li>Register</li><li>Schedule</li><li>Report scores</li><li>Standings</li></ol>
+    </div>
+  {% endif %}
+</div>

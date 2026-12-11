@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ryan Theleman’s portfolio of AI, automation, machine learning, and Django projects at Baylor University.">
+  <title>{% block title %}Ryan Theleman · AI Portfolio{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'portfolio/site.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="identity" href="{% url 'home' %}">Ryan Theleman</a>
+      <nav aria-label="Main navigation">
+        {% with current=request.resolver_match.url_name %}
+        <a href="{% url 'projects' %}" {% if current == 'projects' or current == 'project' %}aria-current="{% if current == 'project' %}true{% else %}page{% endif %}"{% endif %}>Projects</a>
+        <a href="{% url 'about' %}" {% if current == 'about' %}aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'skills' %}" {% if current == 'skills' %}aria-current="page"{% endif %}>Skills</a>
+        <a href="{% url 'resume' %}" {% if current == 'resume' %}aria-current="page"{% endif %}>Résumé</a>
+        <a href="{% url 'contact' %}" {% if current == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        {% endwith %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer><div class="wrap footer-inner"><a href="{% url 'home' %}">Ryan Theleman</a><span>Baylor University · Waco, Texas</span><a href="{% url 'contact' %}">Contact</a></div></footer>
+</body>
+</html>

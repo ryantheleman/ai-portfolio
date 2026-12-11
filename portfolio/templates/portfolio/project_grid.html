@@ -1,0 +1,16 @@
+<ul class="project-list">
+  {% for project in projects %}
+  <li class="project-card">
+    <a href="{{ project.get_absolute_url }}">
+      <div class="project-thumbnail" aria-hidden="true">
+        {% include "portfolio/visual.html" with preview=True %}
+      </div>
+      <div class="project-list-copy">
+        <p class="project-category">{{ project.category }}</p>
+        <h3>{{ project.title }} <span class="project-arrow" aria-hidden="true">→</span></h3>
+        <p>{{ project.summary }}</p>
+      </div>
+    </a>
+  </li>
+  {% empty %}<li>No projects are available.</li>{% endfor %}
+</ul>

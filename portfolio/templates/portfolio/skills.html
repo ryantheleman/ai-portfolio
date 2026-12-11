@@ -1,0 +1,13 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Skills · Ryan Theleman{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <p class="eyebrow">Tools &amp; methods</p><h1>Skills</h1>
+  <div class="skill-grid grid-spaced">
+    <section><h2>Applied AI</h2><p>Chatbase, grounding, prompt design, LangChain, LangGraph, and generative media.</p><a href="{% url 'project' 'job-search-agent' %}">View the job search agent ↗</a></section>
+    <section><h2>Workflow automation</h2><p>n8n, conditional routing, structured agent inputs and outputs, and Google Workspace integrations.</p><a href="{% url 'project' 'ace-handyman' %}">View the handyman workflow ↗</a></section>
+    <section><h2>Data analysis</h2><p>Python, pandas, Excel, Tableau, regression, classification diagnostics, and data visualization.</p><a href="{% url 'project' 'scikit-learn' %}">View the scikit-learn exercises ↗</a></section>
+    <section><h2>Web development</h2><p>Django models, templates, authentication, scheduling logic, relational data, and deployment.</p><a href="{% url 'project' 'courtclub' %}">View CourtClub ↗</a></section>
+  </div>
+</section>
+{% endblock %}

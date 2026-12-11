@@ -1,0 +1,48 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}{{ project.title }} · Ryan Theleman{% endblock %}
+{% block content %}
+<article class="wrap page">
+  <a class="back" href="{% url 'projects' %}">← All projects</a>
+  <header class="detail-head"><p class="eyebrow">{{ project.category }}</p><h1>{{ project.title }}</h1><p class="intro">{{ project.summary }}</p>
+    {% if project.demo_url or project.repository_url or project.slug == "ace-handyman" or project.slug == "job-search-agent" %}<div class="actions">
+      {% if project.demo_url %}<a class="button primary" href="{{ project.demo_url }}">{% if project.slug == "ace-handyman" %}Open n8n worksheet{% else %}Open demo{% endif %} <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if project.slug == "ace-handyman" %}<a class="button secondary" href="{% static 'portfolio/ace-handyman/index.html' %}">View n8n workflow <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if project.slug == "job-search-agent" %}
+      <a class="button primary" href="#agent-demo">View agent demo <span aria-hidden="true">↓</span></a>
+      <a class="button secondary" href="{% static 'portfolio/job-search-agent/baylor-job-search-agent-source.zip' %}" download>Download VS Code project <span aria-hidden="true">↓</span></a>
+      {% endif %}
+      {% if project.repository_url %}<a class="button secondary" href="{{ project.repository_url }}">View GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>{% endif %}
+    {% if project.slug == "job-search-agent" and request.get_host == "127.0.0.1:8765" %}
+    <p class="local-workflows"><a href="vscode://file/Users/ryantheleman/Ai%20Course/langchain_job_search">Open original project in VS Code on this Mac</a></p>
+    {% endif %}
+    {% if project.slug == "ace-handyman" %}
+    <details class="local-workflows">
+      <summary>Open in local n8n</summary>
+      <p>These links require n8n to be running on your Mac.</p>
+      <ul>
+        <li><a href="http://localhost:5678/workflow/jxq6QocMq8Tegpsq">My workflow</a></li>
+        <li><a href="http://localhost:5678/workflow/cBsn7M946L11lrug">Ace HandyMan workflow</a></li>
+      </ul>
+    </details>
+    {% endif %}
+  </header>
+  <div class="detail-grid">
+    <section class="prose">
+      <h2>Business problem</h2><p>{{ project.problem }}</p>
+      <h2>Key features</h2><ul>{% for feature in project.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+      <h2>My contribution</h2><p>{{ project.contribution }}</p>
+      <h2>Biggest challenge</h2><p>{{ project.challenge }}</p>
+      <h2>What I learned</h2><p>{{ project.lesson }}</p>
+    </section>
+    <aside class="project-aside">
+      <figure>{% include "portfolio/visual.html" %}<figcaption>{{ project.visual_caption }}</figcaption></figure>
+      <h2>Tools used</h2><ul class="tags">{% for tool in project.tools %}<li>{{ tool }}</li>{% endfor %}</ul>
+    </aside>
+  </div>
+  {% if project.slug == "job-search-agent" %}{% include "portfolio/job_agent_demo.html" %}{% endif %}
+  {% if project.video %}<section class="trailer"><h2>Homecoming trailer</h2><video controls preload="metadata" poster="{% static 'portfolio/media/homecoming.webp' %}" aria-label="Homecoming film trailer"><source src="{% static 'portfolio/media/'|add:project.video %}" type="video/mp4"><a href="{% static 'portfolio/media/'|add:project.video %}">Open the Homecoming trailer</a></video></section>{% endif %}
+  {% if following %}<a class="next" href="{{ following.get_absolute_url }}"><span>Next project</span><strong>{{ following.title }} <span aria-hidden="true">→</span></strong></a>{% endif %}
+</article>
+{% endblock %}

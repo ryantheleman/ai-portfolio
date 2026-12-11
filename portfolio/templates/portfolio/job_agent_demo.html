@@ -1,0 +1,10 @@
+{% load static %}
+<section class="prose trailer" id="agent-demo" aria-labelledby="agent-demo-title">
+  <h2 id="agent-demo-title">Baylor Job Search Agent demo</h2>
+  <p>This offline example uses a fictional student and job listing. The agent writes the match to an Excel tracker.</p>
+  <h2>Student request</h2>
+  <p>“I am a Baylor student with Python and SQL skills looking for a data analyst internship in Texas.”</p>
+  <h2>Sample match</h2>
+  <p><strong>Data Analyst Intern</strong> at Demo Company in Waco, Texas. The demo returns a match score of 85 out of 100 based on the Python and SQL overlap and the student internship fit. It flags the experience requirements for review.</p>
+  <div class="actions"><a class="button secondary" href="{% static 'portfolio/job-search-agent/sample-job-tracker.xlsx' %}" download>Download sample Excel tracker <span aria-hidden="true">↓</span></a></div>
+</section>
